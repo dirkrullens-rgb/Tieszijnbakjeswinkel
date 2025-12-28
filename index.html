@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ties zijn Bakjes Winkel</title>
+    <style>
+        /* --- DE STIJL --- */
+        body { font-family: 'Verdana', sans-serif; background-color: #f4f9ff; margin: 0; padding: 0; text-align: center; color: #333; }
+        header { background-color: #007bff; color: white; padding: 40px 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h1 { margin: 0; font-size: 2.5em; letter-spacing: 1px; }
+        .slogan { font-size: 1.2em; margin-top: 10px; opacity: 0.9; }
+        
+        .welkomst-container { background: white; max-width: 800px; margin: -30px auto 30px; padding: 30px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); position: relative; }
+        .intro-tekst { font-size: 1.1em; line-height: 1.6; }
+        .prijs-badge { background-color: #ffcc00; color: #000; font-weight: bold; padding: 10px 20px; border-radius: 50px; display: inline-block; margin-top: 10px; font-size: 1.2em; border: 2px solid #ff9900; }
+        
+        .etalage { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; padding: 20px; max-width: 1000px; margin: 0 auto; }
+        
+        .product-kaart { 
+            background: white; 
+            border: 1px solid #ddd; 
+            border-radius: 10px; 
+            width: 250px; 
+            padding: 20px; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05); 
+            transition: transform 0.2s; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: space-between; 
+            align-items: center;
+        }
+        .product-kaart:hover { transform: scale(1.05); border-color: #007bff; }
+        
+        /* Hier maken we de emoji heel groot */
+        .groot-icoon { font-size: 80px; margin-bottom: 10px; }
+        
+        h3 { margin: 10px 0 5px 0; }
+        p { margin: 0 0 15px 0; color: #666; }
+        
+        .bestel-knop { background-color: #28a745; color: white; border: none; padding: 10px 20px; border-radius: 5px; font-size: 1em; cursor: pointer; text-decoration: none; display: inline-block; width: 100%; box-sizing: border-box; }
+        .bestel-knop:hover { background-color: #218838; }
+        
+        footer { margin-top: 40px; padding: 20px; background-color: #333; color: white; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Ties zijn Bakjes Winkel 🛒</h1>
+        <p class="slogan">De speciaalzaak voor al uw kleine spulletjes</p>
+    </header>
+
+    <div class="welkomst-container">
+        <h2>Welkom bij de Directeur!</h2>
+        <p class="intro-tekst">
+            Hallo, ik ben Ties. Welkom in mijn winkel! Bent u op zoek naar een mooi bakje? 
+            Ik heb de beste bakjes verzameld. Ze zijn heel handig voor schroefjes, kraaltjes of snoepjes.
+            <br><br>
+            <strong>Waarom kopen bij Ties?</strong><br>
+            ✅ Alles is nagekeken door mij.<br>
+            ✅ De bakjes zijn heel mooi schoon.<br>
+        </p>
+        <div class="prijs-badge">ALLES KOST €0,10</div>
+    </div>
+
+    <div class="etalage" id="winkel-inhoud"></div>
+
+    <footer>
+        <p>Gemaakt door Ties (bijna 6 jaar) & zijn Oom - © 2025</p>
+        <p>Betalen kan in mijn spaarvarken bij het ophalen.</p>
+    </footer>
+
+    <script>
+        
+        // TIP VOOR TIES: Je kunt plaatjes (emojis) kopiëren en plakken!
+        // Windows toets + punt (.) opent het emoji menu op de computer.
+        
+        const bakjesLijst = [
+            {
+                titel: "Rond Bakje",
+                omschrijving: "Mooi rond bakje met deksel.",
+                icoon: "⭕" 
+            },
+            {
+                titel: "Klein Bakje",
+                omschrijving: "Super sterk bakje.",
+                icoon: "🟦"
+            },
+            {
+                titel: "Groot Bakje",
+                omschrijving: "Hier past heel veel in!",
+                icoon: "📦"
+            },
+            {
+                titel: "Snoep Bakje",
+                omschrijving: "Speciaal voor snoepjes.",
+                icoon: "🍬"
+            },
+             // Wil je een nieuwe? Kopieer het stukje hieronder:
+            /*
+            {
+                titel: "Naam",
+                omschrijving: "Tekst",
+                icoon: "😎"
+            },
+            */
+        ];
+
+        // --- HIERONDER NIETS AANPASSEN ---
+
+        const etalage = document.getElementById('winkel-inhoud');
+        const telefoonNummer = "31631356349"; 
+
+        bakjesLijst.forEach(bakje => {
+            const bericht = "Hoi Ties, ik wil graag het " + bakje.titel + " kopen!";
+            const whatsappLink = "https://wa.me/" + telefoonNummer + "?text=" + encodeURIComponent(bericht);
+
+            const html = `
+                <div class="product-kaart">
+                    <div class="groot-icoon">${bakje.icoon}</div>
+                    <h3>${bakje.titel}</h3>
+                    <p>${bakje.omschrijving}</p>
+                    <a href="${whatsappLink}" target="_blank" class="bestel-knop">IK WIL DEZE!</a>
+                </div>
+            `;
+            
+            etalage.innerHTML += html;
+        });
+    </script>
+
+</body>
+</html>
